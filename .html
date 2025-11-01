@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa de Satisfação</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos customizados para os botões de rádio */
+        
+        /* Esconde o input de rádio original */
+        .radio-btn-group input[type="radio"] {
+            display: none;
+        }
+
+        /* Estiliza o label (o botão clicável) */
+        .radio-btn-group label {
+            cursor: pointer;
+            display: inline-block;
+            text-align: center;
+            padding: 10px 16px;
+            border-radius: 9999px; /* fully-rounded */
+            border: 1px solid #d1d5db; /* gray-300 */
+            background-color: #f9fafb; /* gray-50 */
+            color: #374151; /* gray-700 */
+            transition: all 0.2s ease-in-out;
+            font-weight: 500;
+            min-width: 44px; /* Garante tamanho mínimo */
+        }
+        
+        /* Estiliza o label quando o rádio está checado (selecionado) */
+        .radio-btn-group input[type="radio"]:checked + label {
+            background-color: #10B981; /* emerald-500 (verde) */
+            color: #ffffff; /* white */
+            border-color: #10B981; /* emerald-500 */
+        }
+        
+        /* Estilo para botões de texto (opções maiores) */
+        .radio-btn-group-text label {
+            padding: 10px 20px;
+            border-radius: 8px; /* rounded-lg */
+        }
+
+        /* Hover */
+        .radio-btn-group label:hover {
+            background-color: #f3f4f6; /* gray-100 */
+        }
+        .radio-btn-group input[type="radio"]:checked + label:hover {
+            background-color: #059669; /* emerald-600 */
+        }
+    </style>
+</head>
+<body class="bg-teal-50 font-sans flex items-center justify-center min-h-screen">
+
+    <main class="bg-white p-6 sm:p-10 rounded-2xl shadow-lg max-w-2xl w-full m-4">
+        
+        <!-- Cabeçalho -->
+        <div class="flex items-center mb-6">
+            <!-- <img src="https://placehold.co/60x60/10B981/FFFFFF?text=Logo" alt="Logo do Restaurante" class="rounded-full w-16 h-16 mr-4"> --> <!-- LOGO REMOVIDA -->
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800">Pesquisa de Satisfação</h1>
+                <p class="text-gray-600">Sua opinião nos ajuda a melhorar.</p>
+            </div>
+        </div>
+
+        <!-- Mensagem de status (sucesso/erro) -->
+        <div id="status-message" class="hidden p-4 rounded-lg mb-4 text-center font-medium"></div>
+
+        <!-- Formulário de Pesquisa -->
+        <form id="survey-form" class="space-y-8">
+
+            <!-- Pergunta 1: Atendimento -->
+            <fieldset>
+                <legend class="text-lg font-medium text-gray-700 mb-3">De 1 a 5, como você avalia o atendimento recebido?</legend>
+                <div class="flex flex-wrap gap-3 radio-btn-group">
+                    <!-- Gerado por JS, mas pode ser manual -->
+                    <input type="radio" id="atendimento-1" name="atendimento" value="1" required><label for="atendimento-1">1</label>
+                    <input type="radio" id="atendimento-2" name="atendimento" value="2"><label for="atendimento-2">2</label>
+                    <input type="radio" id="atendimento-3" name="atendimento" value="3"><label for="atendimento-3">3</label>
+                    <input type="radio" id="atendimento-4" name="atendimento" value="4"><label for="atendimento-4">4</label>
+                    <input type="radio" id="atendimento-5" name="atendimento" value="5"><label for="atendimento-5">5</label>
+                </div>
+            </fieldset>
+
+            <!-- Pergunta 2: Tempo de Espera -->
+            <fieldset>
+                <legend class="text-lg font-medium text-gray-700 mb-3">De 1 a 5, como você avalia o tempo de espera?</legend>
+                <div class="flex flex-wrap gap-3 radio-btn-group">
+                    <input type="radio" id="espera-1" name="espera" value="1" required><label for="espera-1">1</label>
+                    <input type="radio" id="espera-2" name="espera" value="2"><label for="espera-2">2</label>
+                    <input type="radio" id="espera-3" name="espera" value="3"><label for="espera-3">3</label>
+                    <input type="radio" id="espera-4" name="espera" value="4"><label for="espera-4">4</label>
+                    <input type="radio" id="espera-5" name="espera" value="5"><label for="espera-5">5</label>
+                </div>
+            </fieldset>
+
+            <!-- Pergunta 3: Limpeza -->
+            <fieldset>
+                <legend class="text-lg font-medium text-gray-700 mb-3">De 1 a 5, como você avalia a limpeza do ambiente?</legend>
+                <div class="flex flex-wrap gap-3 radio-btn-group">
+                    <input type="radio" id="limpeza-1" name="limpeza" value="1" required><label for="limpeza-1">1</label>
+                    <input type="radio" id="limpeza-2" name="limpeza" value="2"><label for="limpeza-2">2</label>
+                    <input type="radio" id="limpeza-3" name="limpeza" value="3"><label for="limpeza-3">3</label>
+                    <input type="radio" id="limpeza-4" name="limpeza" value="4"><label for="limpeza-4">4</label>
+                    <input type="radio" id="limpeza-5" name="limpeza" value="5"><label for="limpeza-5">5</label>
+                </div>
+            </fieldset>
+
+            <!-- Pergunta 4: Experiência Geral -->
+            <fieldset>
+                <legend class="text-lg font-medium text-gray-700 mb-3">Como você avalia sua experiência geral conosco?</legend>
+                <div class="flex flex-wrap gap-3 radio-btn-group radio-btn-group-text">
+                    <input type="radio" id="exp-excelente" name="experiencia" value="Excelente" required><label for="exp-excelente">Excelente</label>
+                    <input type="radio" id="exp-boa" name="experiencia" value="Boa"><label for="exp-boa">Boa</label>
+                    <input type="radio" id="exp-regular" name="experiencia" value="Regular"><label for="exp-regular">Regular</label>
+                    <input type="radio" id="exp-ruim" name="experiencia" value="Ruim"><label for="exp-ruim">Ruim</label>
+                    <input type="radio" id="exp-pessima" name="experiencia" value="Péssima"><label for="exp-pessima">Péssima</label>
+                </div>
+            </fieldset>
+
+            <!-- Pergunta 5: Retorno -->
+            <fieldset>
+                <legend class="text-lg font-medium text-gray-700 mb-3">Você retornaria a este estabelecimento no futuro?</legend>
+                <div class="flex flex-wrap gap-3 radio-btn-group radio-btn-group-text">
+                    <input type="radio" id="retorno-sim" name="retorno" value="Sim" required><label for="retorno-sim">Sim</label>
+                    <input type="radio" id="retorno-talvez" name="retorno" value="Talvez"><label for="retorno-talvez">Talvez</label>
+                    <input type="radio" id="retorno-nao" name="retorno" value="Não"><label for="retorno-nao">Não</label>
+                </div>
+            </fieldset>
+
+            <!-- Pergunta 6: NPS -->
+            <fieldset>
+                <legend class="text-lg font-medium text-gray-700 mb-3">De 0 a 10, qual a chance de você recomendar este restaurante para um amigo ou familiar?</legend>
+                <div class="flex flex-wrap gap-2 radio-btn-group">
+                    <input type="radio" id="nps-0" name="nps" value="0" required><label for="nps-0">0</label>
+                    <input type="radio" id="nps-1" name="nps" value="1"><label for="nps-1">1</label>
+                    <input type="radio" id="nps-2" name="nps" value="2"><label for="nps-2">2</label>
+                    <input type="radio" id="nps-3" name="nps" value="3"><label for="nps-3">3</label>
+                    <input type="radio" id="nps-4" name="nps" value="4"><label for="nps-4">4</label>
+                    <input type="radio" id="nps-5" name="nps" value="5"><label for="nps-5">5</label>
+                    <input type="radio" id="nps-6" name="nps" value="6"><label for="nps-6">6</label>
+                    <input type="radio" id="nps-7" name="nps" value="7"><label for="nps-7">7</label>
+                    <input type="radio" id="nps-8" name="nps" value="8"><label for="nps-8">8</label>
+                    <input type="radio" id="nps-9" name="nps" value="9"><label for="nps-9">9</label>
+                    <input type="radio" id="nps-10" name="nps" value="10"><label for="nps-10">10</label>
+                </div>
+            </fieldset>
+
+            <!-- Botão de Envio -->
+            <div class="mt-10 text-center">
+                <button type="submit" id="submit-button" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-10 rounded-full text-lg transition duration-300 ease-in-out">
+                    Enviar avaliação
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        // --- CONFIGURAÇÃO ---
+        // Cole aqui o URL do seu Google Apps Script (você o obterá na Etapa 2)
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz9_yZ3X47dKuaUn8jjRQ-_hHe6M6onBk9XLw0KPYqzzK4f-6XeY97cvxt91y_msQhX6Q/exec";
+
+        // Cole aqui o ID da sua Planilha Google (você o obterá na Etapa 1)
+        const SHEET_ID = "AKfycbz9_yZ3X47dKuaUn8jjRQ-_hHe6M6onBk9XLw0KPYqzzK4f-6XeY97cvxt91y_msQhX6Q";
+        // --- FIM DA CONFIGURAÇÃO ---
+
+        const form = document.getElementById('survey-form');
+        const submitButton = document.getElementById('submit-button');
+        const statusMessage = document.getElementById('status-message');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault(); // Impede o envio padrão do formulário
+
+            // Verifica se as URLs foram preenchidas
+            if (APPS_SCRIPT_URL === "COLE_AQUI_O_URL_DO_SEU_APPS_SCRIPT" || SHEET_ID === "COLE_AQUI_O_ID_DA_SUA_PLANILHA_GOOGLE") {
+                showStatus("Por favor, configure o 'APPS_SCRIPT_URL' e o 'SHEET_ID' no arquivo index.html.", false);
+                return;
+            }
+
+            // Desabilita o botão e mostra "Enviando..."
+            submitButton.disabled = true;
+            submitButton.textContent = "Enviando...";
+
+            try {
+                // Coleta os dados do formulário
+                const formData = new FormData(form);
+                const surveyData = {};
+                formData.forEach((value, key) => {
+                    surveyData[key] = value;
+                });
+
+                // Prepara o payload para o Apps Script
+                const payload = {
+                    sheetId: SHEET_ID,
+                    formData: surveyData
+                };
+
+                // Envia os dados para o Google Apps Script
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Importante para evitar erros de CORS com o Apps Script
+                    cache: 'no-cache',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    // O Apps Script espera o payload como string
+                    body: JSON.stringify(payload),
+                });
+
+                // 'no-cors' não permite ler a resposta, então apenas assumimos o sucesso
+                // se não houver erro de rede.
+                
+                // Mostra mensagem de sucesso
+                showStatus("Obrigado pelo seu feedback!", true);
+                
+                // Limpa o formulário
+                form.reset();
+
+                // Esconde o formulário e mostra só a mensagem
+                form.style.display = 'none';
+
+            } catch (error) {
+                console.error('Erro ao enviar avaliação:', error);
+                // Mostra mensagem de erro
+                showStatus("Erro ao enviar. Por favor, tente novamente.", false);
+            
+            } finally {
+                // Reabilita o botão (caso dê erro)
+                submitButton.disabled = false;
+                submitButton.textContent = "Enviar avaliação";
+            }
+        });
+
+        function showStatus(message, isSuccess) {
+            statusMessage.textContent = message;
+            statusMessage.className = `p-4 rounded-lg mb-4 text-center font-medium ${isSuccess ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`;
+            statusMessage.classList.remove('hidden');
+            // Rola para a mensagem
+            statusMessage.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
